@@ -111,10 +111,10 @@ export default function ProfilePage() {
   }, []);
 
   // Compute Skill Score dynamically
-  // Formula: Base 35 + Sum(skills: Learning = 5, Mastered = 15) + Sum(languages: 5)
+  // Formula: Base 0 + Sum(skills: Learning = 5, Mastered = 15) + Sum(languages: 5)
   // Capped at 100
   const computedSkillScore = useMemo(() => {
-    let score = 35;
+    let score = 0;
     
     selectedSkills.forEach((s) => {
       if (s.level === "Mastered") {

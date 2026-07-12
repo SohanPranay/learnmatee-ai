@@ -32,7 +32,7 @@ DEFAULT_ASSESSMENT = {
         "preferredLanguage": "English",
         "interests": ["React", "UI design", "Web apps"],
     },
-    "skillScore": 35,
+    "skillScore": 0,
     "difficulty": "Beginner",
     "knowledgeGaps": ["Modern JavaScript basics", "CSS layout systems", "State management"],
     "strengths": ["Highly structured learner", "Consistent study hours"],
@@ -117,7 +117,7 @@ def register(req: RegisterRequest):
         "password_hash": password_hash,
         "skills": [],
         "languages": [],
-        "skillScore": 35,
+        "skillScore": 0,
         "careerGoal": "Frontend Developer",
         "currentSkill": "Beginner",
         "weeklyHours": 5,
@@ -262,7 +262,7 @@ def submit_assessment(profile: StudentProfile, email: Optional[str] = Query(None
                 "learningStyle": profile_dict["learningStyle"],
                 "preferredLanguage": profile_dict["preferredLanguage"],
                 "interests": profile_dict["interests"],
-                "skillScore": assessment.get("skillScore", 35) # sync skillScore from assessment
+                "skillScore": assessment.get("skillScore", 0) # sync skillScore from assessment
             })
         
         return {

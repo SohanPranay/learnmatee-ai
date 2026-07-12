@@ -209,8 +209,8 @@ export default function Home() {
   }, [tasks]);
 
   const dynamicSkillScore = useMemo(() => {
-    if (!assessment) return 35;
-    const baseScore = assessment.skillScore || 35;
+    if (!assessment) return 0;
+    const baseScore = assessment.skillScore !== undefined ? assessment.skillScore : 0;
     const remainingScore = 100 - baseScore;
     return baseScore + Math.round((progressPercent / 100) * remainingScore);
   }, [assessment, progressPercent]);
